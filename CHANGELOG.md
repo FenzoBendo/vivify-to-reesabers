@@ -4,6 +4,11 @@
 
 ---
 
+## v0.2.6 - unreleased
+
+* Fixed (needs re-testing): the 3D preview crashing the game as soon as a conversion finished. Its frame loop rescheduled itself with BSML's Schedule(), which runs the function at once when called on the main thread, so the loop called itself without end until the game ran out of stack. It now waits for the next frame. This crash also stopped the finished presets from being installed, so colour fixes since 0.2.3 may never have reached ReeSabers: convert again with this version
+* Changed: map covers are applied in one batch on the next frame (the same Schedule() mix-up made them apply one by one)
+
 ## v0.2.5 - unreleased
 
 * Fixed (needs re-testing): the 3D preview crashing the game when a conversion finished. The preview kept a plain pointer to its image; when Unity destroyed or rebuilt it, the next frame used the dead object and the Unity error was not caught. The preview now checks the image is alive, catches every error (and then just turns itself off for the session instead of crashing), checks each frame's size before uploading it, keeps its texture from being unloaded by the game, and its renderer skips broken triangles
