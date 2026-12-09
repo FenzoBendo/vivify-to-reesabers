@@ -147,14 +147,17 @@ void Tick() {
     Disable("Unity error");
     return;
   }
-  BSML::MainThreadScheduler::Schedule(Tick);
+  // Next frame, never Schedule(): on the main thread Schedule() runs the
+  // function at once, so Tick called itself without end and the stack
+  // overflow crashed the game as soon as a converted model was shown.
+  BSML::MainThreadScheduler::ScheduleNextFrame(Tick);
 }
 
 void StartTicking() {
   if (gBroken || gTicking || !gVisible || !gModels) return;
   gTicking = true;
   gLastFrame = Clock::now() - std::chrono::seconds(1);
-  BSML::MainThreadScheduler::Schedule(Tick);
+  BSML::MainThreadScheduler::ScheduleNextFrame(Tick);
 }
 
 }  // namespace

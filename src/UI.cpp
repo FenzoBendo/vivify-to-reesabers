@@ -204,7 +204,7 @@ void RequestCovers(std::vector<std::pair<std::string, std::filesystem::path>> wa
           gCovers[folder] = sprite;
           if (!gCoversDirty) {
             gCoversDirty = true;
-            BSML::MainThreadScheduler::Schedule([]() {
+            BSML::MainThreadScheduler::ScheduleNextFrame([]() {  // batch covers into one refresh
               try {
                 ApplyCovers();
               } catch (...) {
