@@ -43,6 +43,8 @@ jobs:
         with:
           fetch-depth: 1
       - run: python3 scripts/version.py check
+      - name: Ensure qpm cache dir exists
+        run: mkdir -p "$HOME/.local/share/QPM-RS/cache"
       - uses: Fernthedev/qpm-action@476c7ba32d6a817b215151ba61cba3fd0e697359 # v1
         with:
           workflow_token: ${{ secrets.GITHUB_TOKEN }}
